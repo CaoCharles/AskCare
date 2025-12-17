@@ -1,0 +1,19 @@
+# Core ML Framework
+mlx>=0.18.0
+mlx-lm>=0.19.0
+
+# Hugging Face
+transformers>=4.44.0
+datasets>=2.20.0
+huggingface-hub>=0.24.0
+
+# Chinese Processing
+opencc-python-reimplemented>=0.1.7
+
+# Web Interface
+gradio>=4.0.0
+
+# Utilities
+tqdm>=4.66.0
+pyyaml>=6.0.0
+numpy>=1.26.0

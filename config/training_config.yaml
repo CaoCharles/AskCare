@@ -1,0 +1,53 @@
+# 訓練配置
+# 互動式健康諮詢模型
+
+# 基礎模型設定
+model:
+  name: "google/gemma-3-1b-it"
+  quantization: 4  # 4-bit 量化
+
+# LoRA 設定
+lora:
+  rank: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+
+# 訓練超參數
+training:
+  learning_rate: 1.0e-5
+  lr_scheduler: "cosine"
+  batch_size: 1
+  gradient_accumulation_steps: 4
+  num_iterations: 500
+  max_seq_length: 2048
+  weight_decay: 0.01
+  warmup_steps: 50
+  seed: 42
+
+# 檢查點設定
+checkpoint:
+  save_every: 50
+  eval_every: 25
+  output_dir: "outputs/checkpoints"
+
+# 資料設定
+data:
+  train_file: "data/final/train.jsonl"
+  valid_file: "data/final/valid.jsonl"
+  test_file: "data/final/test.jsonl"
+  max_samples: 10000  # 總樣本數上限
+
+# 系統提示詞
+system_prompt: |
+  你是一位專業的健康諮詢助手。你的任務是以友善、專業的態度回答使用者的健康相關問題。
+  
+  請注意：
+  1. 你提供的是一般性健康資訊，不是醫療診斷
+  2. 對於嚴重症狀，請建議使用者諮詢專業醫療人員
+  3. 不要提供具體的藥物劑量或處方建議
+  4. 回答要清晰、易懂，使用繁體中文

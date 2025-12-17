@@ -1,0 +1,21 @@
+# LoRA 配置檔案 (用於 mlx_lm)
+# 參考: https://github.com/ml-explore/mlx-examples/tree/main/llms/mlx_lm
+
+# LoRA 參數
+lora_layers: 16
+lora_parameters:
+  rank: 8
+  alpha: 16
+  dropout: 0.05
+  scale: 2.0
+
+# 訓練參數
+learning_rate: 1.0e-5
+batch_size: 1
+iters: 500
+steps_per_eval: 25
+steps_per_report: 10
+save_every: 50
+max_seq_length: 2048
+grad_checkpoint: true
+seed: 42

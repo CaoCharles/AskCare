@@ -1,0 +1,50 @@
+# Python 虛擬環境
+.venv/
+venv/
+env/
+
+# Python 快取
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 訓練資料 (太大，不上傳到 GitHub)
+data/raw/
+data/processed/
+
+# 模型輸出 (較大，選擇性上傳)
+# outputs/adapters/  # 如果想保留訓練好的 adapter，可註解此行
+outputs/checkpoints/
+
+# Hugging Face 快取
+.cache/
+*.cache
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# 日誌
+*.log
+logs/
+
+# 環境變數 (重要：不要上傳 token！)
+.env
+.env.local
+*.env
+
+# 臨時檔案
+tmp/
+temp/
+*.tmp
+
+# 系統檔案
+Thumbs.db
